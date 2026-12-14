@@ -2,7 +2,7 @@ import { registerValidation } from '../validators/validations.js';
 import apiResponse from '../utility/apiResponse.js';
 import { hashedPassword } from '../utility/hashedPassword.js';
 import User from '../models/users.models.js'
-import { sendVerificationEmail } from '../utility/email.js';
+import { emailService } from '../utility/email.js';
 import EmailVerificationToken from '../models/emailVerificationTokens.models.js';
 import ApiError from '../utility/apiError.js';
 import asyncHandler from '../utility/asyncHandler.js';
@@ -30,7 +30,7 @@ const register =asyncHandler(async (req, res) => {
                 Date.now() + 24 * 60 * 60 * 1000
             )
         });
-        await sendVerificationEmail(validateData.email, verificationToken);
+        await emailService(validateData.email, verificationToken);
         return res.status(201).json(apiResponse(true, 'user created successfully', createUser));
 })
 
