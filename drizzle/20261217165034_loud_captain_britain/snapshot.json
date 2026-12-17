@@ -1,0 +1,35 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "647a1b84-eba0-4fcd-8941-b0b85cfff228",
+  "prevIds": [
+    "328a8c8d-7bbf-45c6-9e2b-4eef45a5469a"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "users",
+        "last_login_time"
+      ],
+      "writes": [
+        "s|col|public.users.last_login_time",
+        "n|col|public.users.last_login_time",
+        "e|col|public.users.last_login_time"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"users\",\"last_login_time\"]"
+    }
+  ]
+}
